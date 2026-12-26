@@ -5,65 +5,90 @@
       <span><strong>Hindi Typing</strong><small>Learn · Practise · Improve</small></span>
     </a>
     <nav><a class="active" href="#learn">Learn</a><a href="#practice">Practice</a><a href="#progress">Progress</a></nav>
-    <span class="layout-pill"><span class="status-dot"></span> Remington layout</span>
+    <span class="layout-pill"><span class="status-dot"></span> Remington Gail</span>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">YOUR HINDI TYPING JOURNEY</p>
-        <h1>Type Hindi with<br><span>confidence.</span></h1>
-        <p class="hero-subtitle">A guided Hindi typing course with keyboard awareness, finger practice and measurable progress.</p>
-        <a class="primary-button" href="#learn">Start learning <span>→</span></a>
+        <p class="eyebrow">HINDI TYPING COURSE · REMINGTON GAIL</p>
+        <h1>हिंदी टाइपिंग<br><span>सीखना शुरू करें।</span></h1>
+        <p class="hero-subtitle">सही उँगली से सही key दबाएँ। पहले home row सीखें, फिर शब्दों और वाक्यों का अभ्यास करें।</p>
+        <a class="primary-button" href="#learn">पाठ शुरू करें <span>→</span></a>
       </div>
       <div class="hero-card">
-        <div class="hero-card-top"><span>YOUR DAILY PRACTICE</span><span class="spark">✦</span></div>
-        <div class="hero-symbol">अ</div>
-        <div class="hero-card-bottom"><strong>One lesson at a time.</strong><small>Build speed by building accuracy.</small></div>
+        <div class="hero-card-top"><span>आपका पहला अभ्यास</span><span class="spark">✦</span></div>
+        <div class="hero-symbol">क र स</div>
+        <div class="hero-card-bottom"><strong>धीरे टाइप करें, सही टाइप करें।</strong><small>गति से पहले शुद्धता पर ध्यान दें।</small></div>
       </div>
     </section>
 
     <section class="stats" id="progress">
-      <article class="stat-card"><span>LESSONS COMPLETED</span><strong>{{ completedLessons.length }}<small> / {{ lessons.length }}</small></strong><div class="progress-track"><i [style.width.%]="progressPercent"></i></div></article>
-      <article class="stat-card"><span>TYPING SPEED</span><strong>{{ wpm }} <small>WPM</small></strong><p>Words per minute</p></article>
-      <article class="stat-card"><span>ACCURACY</span><strong>{{ accuracy }}<small>%</small></strong><p>Correct characters</p></article>
+      <article class="stat-card"><span>LESSON PROGRESS</span><strong>{{ progressPercent }}<small>%</small></strong><div class="progress-track"><i [style.width.%]="progressPercent"></i></div></article>
+      <article class="stat-card"><span>TYPING SPEED</span><strong>{{ wpm }} <small>WPM</small></strong><p>शब्द प्रति मिनट</p></article>
+      <article class="stat-card"><span>ACCURACY</span><strong>{{ accuracy }}<small>%</small></strong><p>सही key दबाने की दर</p></article>
     </section>
 
     <section class="content-grid" id="learn">
       <aside class="lesson-panel">
-        <div class="section-heading"><div><p class="eyebrow">COURSE CONTENT</p><h2>Lessons</h2></div><span class="count">{{ lessons.length }} lessons</span></div>
-        <button class="lesson-item" *ngFor="let lesson of lessons" (click)="chooseLesson(lesson)" [class.selected]="selectedLesson.id === lesson.id">
-          <span class="lesson-number">{{ lesson.id < 10 ? '0' + lesson.id : lesson.id }}</span>
-          <span class="lesson-info"><strong>{{ lesson.title }}</strong><small>{{ lesson.description }}</small></span>
-          <span class="lesson-check">{{ isComplete(lesson) ? '✓' : '›' }}</span>
-        </button>
+        <div class="section-heading"><div><p class="eyebrow">COURSE CONTENT</p><h2>पाठ सूची</h2></div><span class="count">पाठ 01</span></div>
+        <div class="lesson-item selected">
+          <span class="lesson-number">01</span>
+          <span class="lesson-info"><strong>होम रो: क, र, स, य, ह</strong><small>मध्य पंक्ति की keys और उँगलियों का अभ्यास</small></span>
+          <span class="lesson-check">{{ isLessonComplete() ? '✓' : '›' }}</span>
+        </div>
+        <div class="lesson-note">
+          <strong>इस पाठ में सीखेंगे</strong>
+          <ul>
+            <li>D से क और J से र</li>
+            <li>L से स, ; से य और G से ह</li>
+            <li>F, H, K और S से मात्राएँ</li>
+            <li>Spacebar का सही उपयोग</li>
+          </ul>
+        </div>
       </aside>
 
       <section class="practice-panel" id="practice">
-        <div class="section-heading"><div><p class="eyebrow">LESSON {{ selectedLesson.id }}</p><h2>{{ selectedLesson.title }}</h2></div><span class="level-tag">Beginner</span></div>
-        <p class="lesson-description">{{ selectedLesson.description }}</p>
+        <div class="section-heading"><div><p class="eyebrow">LESSON 001 · REMINGTON GAIL</p><h2>होम रो की प्रैक्टिस</h2></div><span class="level-tag">शुरुआती स्तर</span></div>
+        <p class="lesson-description">अपनी उँगलियाँ home row पर रखें। स्क्रीन पर दिख रहे अक्षर के लिए सही English key दबाएँ।</p>
 
         <div class="keyboard-card">
-          <div class="keyboard-title"><strong>Keyboard & finger guide</strong><span>Remington</span></div>
+          <div class="keyboard-title"><strong>कीबोर्ड और उँगलियों का गाइड</strong><span>Remington Gail</span></div>
           <div class="keyboard-row">
-            <div class="keycap" *ngFor="let key of keys"><strong>{{ key.hindi || '—' }}</strong><small>{{ key.english }}</small></div>
+            <div class="keycap" *ngFor="let key of keys" [class.next-key]="nextKey?.code === key.code">
+              <strong>{{ key.hindi }}</strong><small>{{ key.english }}</small><em>{{ key.finger }}</em>
+            </div>
           </div>
           <div class="hands-guide">
-            <div class="hand"><span class="hand-icon">☜</span><div><strong>Left hand</strong><small>Little · Ring · Middle · Index</small></div></div>
-            <div class="hand right-hand"><span class="hand-icon">☞</span><div><strong>Right hand</strong><small>Index · Middle · Ring · Little</small></div></div>
+            <div class="hand"><span class="hand-icon">☜</span><div><strong>बायाँ हाथ</strong><small>A · S · D · F · G</small></div></div>
+            <div class="hand right-hand"><span class="hand-icon">☞</span><div><strong>दायाँ हाथ</strong><small>H · J · K · L · ;</small></div></div>
           </div>
-          <p class="mapping-note" *ngIf="!layoutReady">Exact Remington key positions will be added from the keyboard chart you provide.</p>
+          <div class="next-finger"><span>अगली उँगली</span><strong>{{ nextFinger }}</strong><span class="next-char">{{ targetGlyphs[typedCodes.length] || '✓' }}</span></div>
         </div>
 
         <div class="typing-card">
-          <div class="typing-heading"><strong>Type the passage below</strong><button class="reset-button" (click)="resetPractice()">↻ Reset</button></div>
-          <p class="target-text">{{ targetText }}</p>
-          <textarea aria-label="Hindi typing practice" [value]="typedText" (input)="onTyping($event)" placeholder="Start typing the Hindi passage here..." spellcheck="false"></textarea>
-          <div class="typing-footer"><span>{{ typedText.length }} / {{ targetText.length }} characters</span><span *ngIf="typedText === targetText && typedText.length">✓ Lesson completed</span></div>
+          <div class="typing-heading"><strong>नीचे दिए गए अक्षरों का अभ्यास करें</strong><div class="typing-actions"><button class="reset-button" (click)="resetPractice()">↻ Restart</button><button class="reset-button" (click)="togglePause()">{{ isPaused ? 'Resume' : 'Pause' }}</button></div></div>
+          <div class="target-text" aria-label="Typing drill">
+            <span *ngFor="let glyph of targetGlyphs; let i = index" [class.done]="isKeyComplete(i)" [class.current]="isKeyCurrent(i)" [class.space-glyph]="glyph === '␣'">{{ glyph }}</span>
+          </div>
+          <div class="typing-input-wrap">
+            <input class="typing-input" type="text" aria-label="Click here and type using Remington keys" (keydown)="handleKeydown($event)" [placeholder]="isPaused ? 'अभ्यास रोक दिया गया है' : 'यहाँ क्लिक करें और keyboard से टाइप करें...'" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="typing-footer">
+            <span>{{ typedCodes.length }} / {{ targetCodes.length }} keys</span>
+            <span>गलत: {{ incorrectAttempts }} · सुधारे: {{ correctedAttempts }}</span>
+            <span>{{ elapsedSeconds }}s</span>
+          </div>
+          <p class="feedback" [class.feedback-correct]="lastFeedbackType === 'correct'" [class.feedback-wrong]="lastFeedbackType === 'incorrect'">{{ lastFeedback || 'टाइपिंग शुरू करने के लिए input box पर क्लिक करें।' }}</p>
+          <div class="completion" *ngIf="isComplete">
+            <strong>{{ accuracy >= 85 ? 'पाठ पूरा हुआ!' : 'अच्छा प्रयास!' }}</strong>
+            <span>{{ accuracy }}% accuracy · {{ wpm }} WPM</span>
+            <button class="primary-button" (click)="resetPractice()">फिर से अभ्यास करें ↻</button>
+          </div>
         </div>
       </section>
     </section>
   </main>
 
-  <footer><span>Hindi Typing</span><span>Learn at your pace. Practise every day.</span></footer>
+  <footer><span>Hindi Typing · Remington Gail</span><span>रोज़ अभ्यास करें और अपनी गति बढ़ाएँ।</span></footer>
 </div>
