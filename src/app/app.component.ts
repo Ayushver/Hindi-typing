@@ -58,6 +58,9 @@ export class AppComponent {
   completedLessons = this.loadProgress();
 
   get correctCharacters(): number { return this.typedCodes.length; }
+  // Backward-compatible template aliases for older Lesson 1 markup.
+  get typedText(): string { return this.typedCodes.map(code => KEY_LABELS[code] ?? '').join(''); }
+  get targetText(): string { return this.targetGlyphs.join(''); }
   get totalAttempts(): number { return this.correctCharacters + this.incorrectAttempts; }
   get accuracy(): number {
     return this.totalAttempts === 0 ? 100 : Math.round((this.correctCharacters / this.totalAttempts) * 100);
