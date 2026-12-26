@@ -136,6 +136,8 @@ export class AppComponent {
   }
 
   togglePause(): void {
+    // Capture time spent typing before pausing so the pause interval is excluded.
+    if (!this.isPaused) this.updateElapsed();
     this.isPaused = !this.isPaused;
     if (!this.isPaused && this.startedAt) this.startedAt = Date.now() - this.elapsedSeconds * 1000;
     this.lastFeedback = this.isPaused ? 'अभ्यास रोक दिया गया है।' : 'अभ्यास फिर से शुरू करें।';
